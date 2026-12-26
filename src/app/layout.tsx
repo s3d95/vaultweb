@@ -1,60 +1,28 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import { ChromeFX } from "@/components/effects/chrome-fx";
-import { ChromeScene } from "@/components/effects/chrome-scene";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
-import { buildMetadata, defaultDescription } from "@/lib/metadata";
+import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
+import { site } from "@/data/site";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-});
+const text = Inter({ subsets: ["latin"], variable: "--font-text" });
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
+const preview = { url: "/preview.jpg", width: 1200, height: 630, alt: site.title };
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-});
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: { title: site.title, description: site.description, url: site.url, siteName: "Saad", type: "website", images: [preview] },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description, images: [preview] },
+};
 
-export const metadata: Metadata = buildMetadata({
-  title: "Saad Vault | Saad's Programs",
-  description: defaultDescription,
-});
+export const viewport: Viewport = { themeColor: "#050506", colorScheme: "dark" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body
-        suppressHydrationWarning
-        className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} min-h-screen text-foreground antialiased`}
-      >
-        {/* Global chrome background layers */}
-        <div className="glow-orb" aria-hidden />
-        <div className="grid-overlay" aria-hidden />
-        <ChromeScene />
-        <div className="vignette" aria-hidden />
-        <div className="scroll-progress" aria-hidden>
-          <span />
-        </div>
-
-        <div className="relative">
-          <SiteHeader />
-          <main>{children}</main>
-          <SiteFooter />
-        </div>
-
-        <ChromeFX />
-      </body>
+    <html lang="en" className={`${text.variable} ${display.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
