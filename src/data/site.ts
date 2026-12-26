@@ -1,7 +1,7 @@
 export const site = {
   url: "https://sa3d95.xyz",
-  title: "Saad | Things I've made",
-  description: "Games, Windows apps, Discord bots and websites made by Saad. Have a look around.",
+  title: "Saad Hwareen | Things I've made",
+  description: "Games, Windows apps, Discord bots and websites made by Saad Hwareen. Have a look around.",
 };
 
 export const links = {
